@@ -1,0 +1,24 @@
+function hasTwoCubeSums(n) {
+    pairs = [];
+    
+    max = 50;
+    
+    for (let a = 1; a <= max; a++) {
+        for (let b = a + 1; b <= max; b++) {
+            if (a*a*a + b*b*b === n) {
+                pairs.push([a, b]);
+            }
+        }
+    }
+    
+    if (pairs.length >= 2) {
+        [a1, b1] = pairs[0];
+        [a2, b2] = pairs[1];
+        
+        if (a1 !== a2 && a1 !== b2 && b1 !== a2 && b1 !== b2) {
+            return true;
+        }
+    }
+    
+    return false;
+}

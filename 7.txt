@@ -1,0 +1,16 @@
+function wave(str) {
+    let arr = [];    
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === ' ') continue;
+        let s = '';
+        for (let j = 0; j < str.length; j++) {
+            if (j === i) {
+                s += str[j].toUpperCase();
+            } else {
+                s += str[j];
+            }
+        }
+        arr.push(s);
+    }
+    return arr;
+}

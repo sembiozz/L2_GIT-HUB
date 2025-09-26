@@ -1,0 +1,21 @@
+function howManyTimes(time1, time2) {
+    const start = new Date(time1);
+    const end = new Date(time2);
+    let strikes = 0;
+    for (let time = start.getTime(); time < end.getTime(); time += 1000) {
+        const current = new Date(time);
+        const hours = current.getHours();
+        const minutes = current.getMinutes();
+        const seconds = current.getSeconds();
+        
+        if (minutes === 0) {
+            const hourStrikes = hours % 12 || 12;
+            if (seconds < hourStrikes) {
+                strikes += 1;
+            }
+        } else if (minutes === 30 && seconds === 0) {
+            strikes += 1;
+        }
+    }
+    return strikes;
+}

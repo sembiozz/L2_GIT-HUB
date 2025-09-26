@@ -1,0 +1,20 @@
+function primeFactors(n) {
+    let result = "";
+    let temp = n;
+    for (let i = 2; i <= temp; i++) {
+        let count = 0;
+        
+        while (temp % i === 0) {
+            count++;
+            temp /= i;
+        }
+        if (count > 0) {
+            if (count === 1) {
+                result += `(${i})`;
+            } else {
+                result += `(${i}**${count})`;
+            }
+        }
+    }
+    return result;
+}
